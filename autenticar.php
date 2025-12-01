@@ -21,6 +21,24 @@ if (!isset($_SESSION['conteudo'])) {
     $_SESSION['conteudo'] = true;
 }
 
+// Destinos permitidos para redirecionar após login (botão "Read More")
+$reportRedirects = [
+    'carolina' => 'https://www.blumar.com.br/client_area_2021/inspections_reports.php?destinos=125&id=22',
+    'maria'    => 'https://www.blumar.com.br/client_area_2021/inspections_reports.php?destinos=159&id=2',
+    'roberta'  => 'https://www.blumar.com.br/client_area_2021/inspections_reports.php?destinos=160&id=132',
+    'claudia'  => 'https://www.blumar.com.br/client_area_2021/inspections_reports.php?destinos=165&id=14',
+];
+
+$redirect_target = null;
+if (isset($_POST['redirect_report'])) {
+    $redirect_key = strtolower(trim($_POST['redirect_report']));
+    if (isset($reportRedirects[$redirect_key])) {
+        $redirect_target = $reportRedirects[$redirect_key];
+        // Disponibiliza também para fluxo de cliente que usa $_SESSION['urlorig']
+        $_SESSION['urlorig'] = $redirect_target;
+    }
+}
+
 // Se não enviou POST de login E não está autenticado, redireciona
 if (!isset($_POST["login"]) && !isset($_SESSION['user'])) {
     header('Location: index.php');
@@ -221,7 +239,7 @@ if (isset($_POST["login"])) {
             pg_close($conn);
 
             // REDIRECIONA PARA A PÁGINA DE CONTEÚDO
-            header('Location: lista_conteudo.php');
+            header('Location: ' . ($redirect_target ?: 'lista_conteudo.php'));
             exit();
         } else {
             // Usuário sem permissões
@@ -311,7 +329,8 @@ if (isset($_POST["login"])) {
  * Função auxiliar para autenticar cliente do tarifário
  * Cria variáveis de sessão e redireciona para o sistema adequado
  */
-function autenticar_cliente_tarifario($result_tar_client, $conn, $login_client, $pass_client, $pk_cad_cli, $imgbnk) {
+function autenticar_cliente_tarifario($result_tar_client, $conn, $login_client, $pass_client, $pk_cad_cli, $imgbnk)
+{
 
     // Extrai dados do cliente
     $cliente = pg_fetch_assoc($result_tar_client);

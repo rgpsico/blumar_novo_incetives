@@ -816,6 +816,129 @@ body {
   padding: 0.6vw 1.6vw;
 }
 
+/* Authentication modal for "Read More" */
+.auth-modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.auth-modal.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.auth-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.auth-modal__dialog {
+  position: relative;
+  background: #fff;
+  border-radius: 0.8vw;
+  padding: 2.4vw 2vw 2vw;
+  width: 26vw;
+  max-width: 500px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  z-index: 1;
+}
+
+.auth-modal__dialog h3 {
+  margin: 0 0 0.6vw 0;
+  color: #103349;
+}
+
+.auth-modal__subtitle {
+  margin: 0 0 1.4vw 0;
+  font-size: 0.95vw;
+  color: #555;
+}
+
+.auth-modal__form label {
+  display: block;
+  margin-bottom: 1vw;
+  font-size: 0.9vw;
+  color: #303030;
+}
+
+.auth-modal__form input {
+  width: 100%;
+  padding: 0.75vw 0.9vw;
+  margin-top: 0.3vw;
+  border-radius: 0.4vw;
+  border: 1px solid #cfd8e2;
+  font-size: 0.95vw;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-modal__form input:focus {
+  border-color: #e89127;
+  box-shadow: 0 0 0 2px rgba(232, 145, 39, 0.15);
+}
+
+.auth-modal__submit {
+  width: 100%;
+  background: linear-gradient(135deg, #e89127 0%, #f5a742 100%);
+  color: #fff;
+  border: none;
+  padding: 0.9vw 0;
+  border-radius: 0.5vw;
+  font-size: 0.95vw;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  margin-top: 0.5vw;
+}
+
+.auth-modal__submit:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(232, 145, 39, 0.25);
+}
+
+.auth-modal__submit:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.auth-modal__close {
+  position: absolute;
+  top: 0.8vw;
+  right: 0.8vw;
+  background: transparent;
+  border: none;
+  font-size: 1.6vw;
+  color: #103349;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .auth-modal__dialog {
+    width: 90%;
+    padding: 6vw 5vw;
+    border-radius: 3vw;
+  }
+
+  .auth-modal__dialog h3 {
+    font-size: 5vw;
+  }
+
+  .auth-modal__subtitle,
+  .auth-modal__form label,
+  .auth-modal__form input,
+  .auth-modal__submit {
+    font-size: 4vw;
+  }
+}
+
 .container_magic,
 .beyond_content,
 .container_login,
