@@ -1,3 +1,8 @@
+<style>
+    .open-auth-modal {
+        cursor: pointer;
+    }
+</style>
 <section id="we_believe">
     <div class="content_believe01">
         <div class="line"></div>
@@ -101,6 +106,9 @@
         const redirectInput = document.getElementById('redirectReport');
         const redirectUrlInput = document.getElementById('redirectReportUrl');
 
+        // Verifica se o usuário está autenticado
+        const isAuthenticated = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
+
         function openModal() {
             modal.classList.add('show');
             modal.setAttribute('aria-hidden', 'false');
@@ -114,8 +122,16 @@
         triggers.forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.preventDefault();
-                const targetKey = btn.getAttribute('data-report');
                 const targetUrl = btn.getAttribute('data-report-url');
+
+                // Se o usuário estiver autenticado, redireciona direto
+                if (isAuthenticated && targetUrl) {
+                    window.location.href = targetUrl;
+                    return;
+                }
+
+                // Se não estiver autenticado, abre o modal
+                const targetKey = btn.getAttribute('data-report');
                 if (redirectInput) redirectInput.value = targetKey || '';
                 if (redirectUrlInput) redirectUrlInput.value = targetUrl || '';
                 openModal();

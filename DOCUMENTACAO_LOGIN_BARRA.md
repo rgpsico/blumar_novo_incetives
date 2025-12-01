@@ -169,6 +169,65 @@ Acesse: `http://localhost/incentive/test_session.php`
 
 ---
 
+## 🔗 Integração com Botões "Read More" (We Believe Section)
+
+### Comportamento Inteligente
+
+A seção "We Believe" possui botões "Read More" que redirecionam para relatórios de inspeção. O sistema detecta automaticamente se o usuário está autenticado:
+
+**📌 Usuário NÃO autenticado:**
+```
+1. Clica em "Read More"
+   ↓
+2. Abre modal de autenticação
+   ↓
+3. Faz login
+   ↓
+4. Redireciona para o relatório específico
+```
+
+**✅ Usuário AUTENTICADO:**
+```
+1. Clica em "Read More"
+   ↓
+2. Redireciona DIRETO para o relatório
+   (sem modal, sem necessidade de login novamente)
+```
+
+### Implementação Técnica
+
+**Arquivo**: `includes/sections/we_believe.php` (linhas 104-125)
+
+```javascript
+// Verifica se o usuário está autenticado via PHP
+const isAuthenticated = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
+
+triggers.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetUrl = btn.getAttribute('data-report-url');
+
+        // Se autenticado, redireciona direto
+        if (isAuthenticated && targetUrl) {
+            window.location.href = targetUrl;
+            return;
+        }
+
+        // Se não autenticado, abre modal de login
+        openModal();
+    });
+});
+```
+
+### Benefícios
+
+✅ Melhor experiência do usuário (sem cliques desnecessários)
+✅ Acesso rápido aos relatórios para usuários logados
+✅ Proteção de conteúdo para usuários não autenticados
+✅ Redirecionamento automático após login
+
+---
+
 ## 🚀 Próximas Melhorias Sugeridas
 
 1. **Timeout de sessão** - Expirar sessão após X minutos de inatividade
