@@ -18,10 +18,10 @@ if (!empty($_SESSION)) {
 echo "<h3>Verificação de Login:</h3>";
 if (isset($_SESSION['user'])) {
     echo "<p style='color: green;'>✓ Usuário está logado (user = " . htmlspecialchars($_SESSION['user']) . ")</p>";
-    echo "<p>A barra de login <strong>NÃO SERÁ EXIBIDA</strong></p>";
+    echo "<p>A barra de login <strong>EXIBIRÁ as informações do usuário logado com botões de acesso</strong></p>";
 } else {
     echo "<p style='color: red;'>✗ Usuário NÃO está logado</p>";
-    echo "<p>A barra de login <strong>SERÁ EXIBIDA</strong></p>";
+    echo "<p>A barra de login <strong>EXIBIRÁ o formulário de login</strong></p>";
 }
 
 echo "<hr>";

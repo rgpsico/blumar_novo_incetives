@@ -44,7 +44,8 @@ $GLOBALS['menu_items'] = array(
 $menu_items = &$GLOBALS['menu_items'];
 
 // Função helper para incluir arquivos
-function include_section($section_name) {
+function include_section($section_name)
+{
     $file_path = SECTIONS_PATH . $section_name . '.php';
     if (file_exists($file_path)) {
         include $file_path;
@@ -53,7 +54,8 @@ function include_section($section_name) {
     }
 }
 
-function include_component($component_name) {
+function include_component($component_name)
+{
     $file_path = COMPONENTS_PATH . $component_name . '.php';
     if (file_exists($file_path)) {
         include $file_path;

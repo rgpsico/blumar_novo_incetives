@@ -515,6 +515,89 @@ body {
   text-decoration: underline;
 }
 
+/* Estilo para quando o usuário está logado */
+#login_barra .logged-in-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5vw;
+  width: 100%;
+}
+
+#login_barra .welcome-message {
+  color: #fff;
+  font-size: clamp(13px, 1vw, 17px);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.8vw;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+#login_barra .welcome-message i {
+  font-size: clamp(18px, 1.4vw, 22px);
+  color: #e89127;
+}
+
+#login_barra .welcome-message strong {
+  color: #e89127;
+  font-weight: 600;
+}
+
+#login_barra .logged-actions {
+  display: flex;
+  gap: 1vw;
+  align-items: center;
+}
+
+#login_barra .btn-admin,
+#login_barra .btn-logout {
+  padding: 0.8vw 2vw;
+  border-radius: 6px;
+  font-size: clamp(12px, 0.8vw, 15px);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5vw;
+  text-decoration: none;
+  border: 2px solid transparent;
+}
+
+#login_barra .btn-admin {
+  background: linear-gradient(135deg, #e89127 0%, #f5a742 100%);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(232, 145, 39, 0.3);
+}
+
+#login_barra .btn-admin:hover {
+  background: linear-gradient(135deg, #f5a742 0%, #e89127 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(232, 145, 39, 0.4);
+}
+
+#login_barra .btn-logout {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+#login_barra .btn-logout:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+#login_barra .btn-admin i,
+#login_barra .btn-logout i {
+  font-size: clamp(13px, 0.9vw, 16px);
+}
+
 /* Responsivo para tablets */
 @media screen and (max-width: 1024px) {
   #login_barra {
@@ -567,6 +650,32 @@ body {
   #login_barra form .text_login,
   #login_barra .contact_us {
     font-size: 13px;
+  }
+
+  /* Estilos responsivos para quando está logado */
+  #login_barra .logged-in-info {
+    flex-direction: column;
+    gap: 3vw;
+    text-align: center;
+  }
+
+  #login_barra .welcome-message {
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  #login_barra .logged-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 2vw;
+  }
+
+  #login_barra .btn-admin,
+  #login_barra .btn-logout {
+    width: 100%;
+    padding: 3vw 4vw;
+    font-size: 14px;
+    justify-content: center;
   }
 }
 
