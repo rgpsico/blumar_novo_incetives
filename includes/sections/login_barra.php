@@ -1,10 +1,7 @@
 <?php
 // Oculta a barra de login caso já exista sessão autenticada
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
 if (isset($_SESSION['user'])) {
-    return;
+    return; // Não exibe a barra se o usuário já estiver logado
 }
 ?>
 
@@ -12,11 +9,6 @@ if (isset($_SESSION['user'])) {
     <div class="container_login">
         <form action="autenticar.php" method="post" autocomplete="on">
             <?php
-            // Inicializa sessão se necessário
-            if (session_status() === PHP_SESSION_NONE) {
-                session_start();
-            }
-
             // Exibe mensagem de erro se houver
             if (isset($_SESSION['erro_login'])) {
                 echo '<div class="alert-error">' . htmlspecialchars($_SESSION['erro_login']) . '</div>';

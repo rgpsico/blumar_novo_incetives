@@ -2,6 +2,11 @@
 // Configurações do Projeto - PHP 7.2
 // Incentive - Blumar
 
+// Iniciar sessão se ainda não foi iniciada
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 // Definir timezone
 date_default_timezone_set('America/Sao_Paulo');
 
