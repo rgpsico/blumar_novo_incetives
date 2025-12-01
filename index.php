@@ -2,6 +2,7 @@
 // Incluir configurações
 require_once 'config.php';
 
+
 // Definir título da página
 $page_title = 'Home';
 

@@ -47,7 +47,7 @@ if (!isset($_POST["login"]) && !isset($_SESSION['user'])) {
 
 // Se já está autenticado mas não tem POST, faz redirect
 if (isset($_SESSION['user']) && isset($_SESSION['pk_usuario']) && !isset($_POST["login"])) {
-    header('Location: lista_conteudo.php');
+    header('Location: https://www.blumar.com.br/client_area_2021/index.php');
     exit();
 }
 
@@ -238,8 +238,16 @@ if (isset($_POST["login"])) {
             // Fecha conexão
             pg_close($conn);
 
+            if (isset($_POST['redirect_report_url'])) {
+
+                $url_inpector =  $_POST['redirect_report_url'];
+                header('Location: ' . $url_inpector);
+                exit;
+            }
+
             // REDIRECIONA PARA A PÁGINA DE CONTEÚDO
-            header('Location: ' . ($redirect_target ?: 'lista_conteudo.php'));
+
+            header('Location: https://www.blumar.com.br/client_area_2021/index.php');
             exit();
         } else {
             // Usuário sem permissões
@@ -249,6 +257,8 @@ if (isset($_POST["login"])) {
             exit();
         }
     }
+
+
 
     // ============================================================================
     // ETAPA 3: VERIFICA SE É UM CLIENTE DO TARIFÁRIO
@@ -424,15 +434,23 @@ function autenticar_cliente_tarifario($result_tar_client, $conn, $login_client, 
     // Fecha conexão
     pg_close($conn);
 
+
+    if ($_POST['redirect_report_url']) {
+        $url_inpector =  $_POST['redirect_report_url'];
+        header('Location: ' . $url_inpector);
+        exit;
+    }
+
     // Redireciona para o sistema apropriado
     if ($imgbnk == 1) {
         header('Location: bankimage.php');
     } else {
         if (isset($_SESSION['urlorig'])) {
-            header('Location: ' . $_SESSION['urlorig']);
+            header('Location:../client_area_2021/index.php');
         } else {
             header('Location: index.php');
         }
     }
+    echo 'aaaa';
     exit();
 }

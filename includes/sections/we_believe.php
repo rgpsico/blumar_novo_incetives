@@ -17,7 +17,11 @@
                     Carolina Hue</h3>
                 <h4>Tucano Boat</h4>
                 <p>We were recently invited to launch the Kaiara - Amazon cruise in one of the most beautiful regions of the forest. Our specialist Roberta Diniz participated in this trip and this is her report.</p>
-                <button type="button" class="open-auth-modal" data-report="carolina">Read More</button>
+                <button
+                    type="button"
+                    class="open-auth-modal"
+                    data-report="carolina"
+                    data-report-url="https://www.blumar.com.br/client_area_2021/inspections_reports.php?destinos=125&id=22">Read More</button>
             </div>
 
             <div class="box_believe">
@@ -27,7 +31,11 @@
                     Maria Paula</h3>
                 <h4>Projeto Ibiti</h4>
                 <p>We were recently invited to launch the Kaiara - Amazon cruise in one of the most beautiful regions of the forest. Our specialist Roberta Diniz participated in this trip and this is her report.</p>
-                <button type="button" class="open-auth-modal" data-report="maria">Read More</button>
+                <button
+                    type="button"
+                    class="open-auth-modal"
+                    data-report="maria"
+                    data-report-url="https://www.blumar.com.br/client_area_2021/inspections_reports.php?destinos=159&id=2">Read More</button>
             </div>
 
             <div class="box_believe">
@@ -37,7 +45,11 @@
                     Riberta Diniz</h3>
                 <h4>Kaiara</h4>
                 <p>We were recently invited to launch the Kaiara - Amazon cruise in one of the most beautiful regions of the forest. Our specialist Roberta Diniz participated in this trip and this is her report.</p>
-                <button type="button" class="open-auth-modal" data-report="roberta">Read More</button>
+                <button
+                    type="button"
+                    class="open-auth-modal"
+                    data-report="roberta"
+                    data-report-url="https://www.blumar.com.br/client_area_2021/inspections_reports.php?destinos=160&id=132">Read More</button>
             </div>
 
             <div class="box_believe">
@@ -47,7 +59,11 @@
                     Claudia Duarte</h3>
                 <h4>Manaus Hotels & Lodges</h4>
                 <p>I recently went to Manaus to revisit some lodges and explore a few new options. During this trip, I traveled through two regions where the lodges are concentrated: Careiro and Manacapuru in the Rio Ariau area.</p>
-                <button type="button" class="open-auth-modal" data-report="claudia">Read More</button>
+                <button
+                    type="button"
+                    class="open-auth-modal"
+                    data-report="claudia"
+                    data-report-url="https://www.blumar.com.br/client_area_2021/inspections_reports.php?destinos=165&id=14">Read More</button>
             </div>
 
         </div>
@@ -62,6 +78,7 @@
         <p class="auth-modal__subtitle">Authenticate to read the full inspection report.</p>
         <form class="auth-modal__form" action="autenticar.php" method="post" autocomplete="on">
             <input type="hidden" name="redirect_report" id="redirectReport">
+            <input type="hidden" name="redirect_report_url" id="redirectReportUrl">
             <label>
                 <span>Username</span>
                 <input type="text" name="login" placeholder="Username" autocomplete="username" required>
@@ -82,6 +99,7 @@
         const closeBtn = modal.querySelector('.auth-modal__close');
         const triggers = document.querySelectorAll('.open-auth-modal');
         const redirectInput = document.getElementById('redirectReport');
+        const redirectUrlInput = document.getElementById('redirectReportUrl');
 
         function openModal() {
             modal.classList.add('show');
@@ -97,9 +115,9 @@
             btn.addEventListener('click', (e) => {
                 e.preventDefault();
                 const targetKey = btn.getAttribute('data-report');
-                if (redirectInput && targetKey) {
-                    redirectInput.value = targetKey;
-                }
+                const targetUrl = btn.getAttribute('data-report-url');
+                if (redirectInput) redirectInput.value = targetKey || '';
+                if (redirectUrlInput) redirectUrlInput.value = targetUrl || '';
                 openModal();
             });
         });

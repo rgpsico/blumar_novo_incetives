@@ -1,3 +1,13 @@
+<?php
+// Oculta a barra de login caso já exista sessão autenticada
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+if (isset($_SESSION['user'])) {
+    return;
+}
+?>
+
 <section id="login_barra">
     <div class="container_login">
         <form action="autenticar.php" method="post" autocomplete="on">
