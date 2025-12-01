@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preview - Login Bar Melhorado</title>
+    <link rel="stylesheet" href="estilo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+        }
+        .preview-container {
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+        .preview-container h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .preview-container p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        .info-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 800px;
+            text-align: left;
+        }
+        .info-box h2 {
+            color: #e89127;
+            margin-top: 0;
+        }
+        .info-box ul {
+            list-style: none;
+            padding: 0;
+        }
+        .info-box li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        .info-box li:before {
+            content: "✓";
+            color: #4ade80;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        .scroll-hint {
+            animation: bounce 2s infinite;
+            font-size: 2rem;
+            margin-top: 2rem;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="preview-container">
+        <h1>🎨 Login Bar Melhorado</h1>
+        <p>Veja a barra de login modernizada no rodapé da página</p>
+
+        <div class="info-box">
+            <h2>✨ Melhorias Implementadas:</h2>
+            <ul>
+                <li>Design moderno com gradiente azul</li>
+                <li>Ícones nos campos de input</li>
+                <li>Animações suaves em todos os elementos</li>
+                <li>Efeito hover no botão de login</li>
+                <li>Feedback visual ao focar nos campos</li>
+                <li>Layout responsivo (desktop, tablet, mobile)</li>
+                <li>Acessibilidade melhorada (ARIA labels)</li>
+                <li>Link clicável em "CONTACT US"</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h2>🧪 Como Testar:</h2>
+            <ul>
+                <li><strong>Hover:</strong> Passe o mouse sobre o botão LOGIN</li>
+                <li><strong>Focus:</strong> Clique em um campo de input</li>
+                <li><strong>Responsivo:</strong> Redimensione a janela</li>
+                <li><strong>Mobile:</strong> Abra no celular ou use DevTools (F12)</li>
+            </ul>
+        </div>
+
+        <div class="scroll-hint">
+            ↓<br>
+            Role para baixo
+        </div>
+    </div>
+
+    <!-- BARRA DE LOGIN MELHORADA -->
+    <section id="login_barra">
+        <div class="container_login">
+            <form action="" method="post" autocomplete="on">
+                <p class="text_login">LOGIN HERE to our client privileged area to access our rates and other special information.</p>
+
+                <div class="input-wrapper">
+                    <i class="fa fa-user input-icon" aria-hidden="true"></i>
+                    <input
+                        type="text"
+                        name="username"
+                        id="username"
+                        placeholder="Username"
+                        aria-label="Username"
+                        autocomplete="username"
+                        required>
+                </div>
+
+                <div class="input-wrapper">
+                    <i class="fa fa-lock input-icon" aria-hidden="true"></i>
+                    <input
+                        type="password"
+                        name="password"
+                        id="password"
+                        placeholder="Password"
+                        aria-label="Password"
+                        autocomplete="current-password"
+                        required>
+                </div>
+
+                <button class="login" type="submit" aria-label="Login to client area">
+                    <i class="fa fa-sign-in" aria-hidden="true"></i> Login
+                </button>
+
+                <p class="contact_us">Don't have a password yet? <a href="#contact">CONTACT US</a></p>
+            </form>
+        </div>
+    </section>
+</body>
+</html>
